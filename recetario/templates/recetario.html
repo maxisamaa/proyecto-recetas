@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %} Home - Recetario {% endblock %}
+
+{% block content %} 
+<div class="container">
+    <h1>Bienvenido a mi Recetario</h1>
+    <p>Lista de Recetas !</p>
+    <ul>
+        {% for receta in recetas %} 
+        <li>
+            <h2>{{receta.nombre}}</h2> 
+        </li>
+        <li>
+            {{receta.descripcion }} 
+        </li>
+        <li>
+            {{receta.ingredientes}} 
+        </li>
+        <li>
+            {{ receta.instrucciones}}
+        </li>
+        {% endfor %} 
+    </ul>
+</div>
+{% endblock %}

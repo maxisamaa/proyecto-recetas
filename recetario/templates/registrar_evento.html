@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %} Contacto {% endblock %}
+
+{% block content %} 
+<h1>REGISTRA TU EVENTO </h1>
+
+<div class="mb-3">
+    <form method="POST" > <!-- le puedo agregar action="em redirecciona , por defecto me refresa a la misma paginba"-->
+        {% csrf_token %}
+        {{ evento_form.as_p}}
+        <button type="submit" class="btn btn-success"> enviar formulario</button>
+    </form>
+</div>
+
+{% endblock %}

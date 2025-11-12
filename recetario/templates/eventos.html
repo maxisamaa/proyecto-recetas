@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %} Contacto {% endblock %}
+
+{% block content %} 
+
+<div class="container">
+    <div class="mb-3">
+        <h1>Lista de eventos</h1>
+        <p> aqui vamos: </p>
+        <ul>
+            {% for evento in eventos %} 
+            <li>
+                <h3>{{evento.nombre}}</h3> 
+            </li>
+            <li>
+                {{evento.fecha }} 
+            </li>
+            <li>
+                {{evento.ubicacion}} 
+            </li>
+            {% endfor %} 
+        </ul>
+    </div>
+</div>
+
+{% endblock %}

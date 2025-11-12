@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %} Detalle de Receta {% endblock %}
+
+{% load static %}
+
+{% block content %} 
+<div class="container my-5 px-3">
+
+    {% if producto %}
+
+        <h1>Receta número {{ indice }}</h1>
+        <h2>{{ producto.nombre }}</h2>
+        <p><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+        <p><strong>Ingredientes:</strong> {{ producto.ingredientes }}</p>
+        <p><strong>Instrucciones:</strong> {{ producto.instrucciones }}</p>
+        <div>
+            <img src="{% static 'img/' %}{{ indice }}.jpg" alt="{{ producto.nombre }}" class="img-fluid rounded shadow-sm">  
+        </div>
+    {% else %}
+        <p>No se encontró la receta solicitada.</p>
+    {% endif %}
+</div>
+{% endblock %}

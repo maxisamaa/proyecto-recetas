@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %} Home - Recetario {% endblock %}
+
+{% block content %} 
+<div class="jumbotron">
+  <h1 class="display-4">Bienvenido a mi recetario !</h1>
+  <p class="lead">Aquí encontrarás ricas recetas para cocinarlas tú mismo.</p>
+  <hr class="my-4">
+  <p>
+    <ul>
+        {% for receta in recetas %} 
+        <li>
+            <a href="{% url 'detalle' forloop.counter %}">
+                {{ forloop.counter }} - {{ receta.nombre }}
+            </a>
+            - {{receta.descripcion}}
+        </li>
+        {% endfor %} 
+    </ul>
+  </p>
+  <p class="lead">
+    <a class="btn btn-primary btn-lg" href="{% url 'recetario' %}" role="button">Recetario</a>
+  </p>
+</div>
+{% endblock %}
